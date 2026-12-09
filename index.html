@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Horizon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="brand">Event Horizon</h1>
+      <p class="tagline">Plan it. Post it. Never miss the date.</p>
+    </div>
+    <div class="horizon-line" aria-hidden="true"></div>
+  </header>
+
+  <main class="layout">
+    <section class="panel form-panel" aria-labelledby="form-title">
+      <h2 id="form-title">Add an event</h2>
+
+      <form id="event-form" novalidate>
+        <div class="field">
+          <label for="event-name">Event name</label>
+          <input type="text" id="event-name" name="name" placeholder="e.g. Spring Product Launch">
+        </div>
+
+        <div class="field">
+          <label for="event-date">Event date</label>
+          <input type="date" id="event-date" name="date">
+        </div>
+
+        <div class="field">
+          <label for="event-desc">Event description</label>
+          <textarea id="event-desc" name="description" rows="4" placeholder="What is happening, and where?"></textarea>
+        </div>
+
+        <p id="form-message" class="message" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary">Add event</button>
+      </form>
+    </section>
+    <section class="events-section" aria-labelledby="events-title">
+      <div class="events-head">
+        <h2 id="events-title">Events</h2>
+        <div class="search-wrap">
+          <label for="search" class="visually-hidden">Search events by name or date</label>
+          <input type="search" id="search" placeholder="Search by name or date">
+        </div>
+      </div>
+
+      <p class="legend">
+        <span class="chip chip-upcoming">Upcoming</span>
+        <span class="chip chip-past">Past</span>
+        <span id="count" class="count"></span>
+      </p>
+
+      <div id="event-list" class="event-list" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Your Name. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
